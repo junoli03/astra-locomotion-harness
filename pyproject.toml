@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "astra-locomotion-harness"
+version = "0.1.0"
+description = "First-person object navigation and route-aware verification for a simulated G1"
+requires-python = ">=3.10"
+readme = "README.md"
+license = {file = "LICENSE"}
+dependencies = ["numpy>=1.26,<3", "Pillow>=10,<13", "PyYAML>=6.0,<7"]
+
+[tool.setuptools.packages.find]
+include = ["astra_locomotion*", "justastra*"]
+exclude = ["astra_locomotion.tests*"]
+
+[tool.setuptools.package-data]
+astra_locomotion = ["*.txt", "spatial/*.txt"]
+justastra = ["configs/*.json", "prompts/*.txt"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
